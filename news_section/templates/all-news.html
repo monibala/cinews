@@ -1,0 +1,61 @@
+{% extends "base.html" %} 
+{% load static %}
+{% block content %}
+
+<!-- header  -->
+<div class="container">
+  
+ 
+</div>
+
+ 
+   
+        
+  
+
+    <div class="post-content-">
+      {% for news in all_news %}
+    <div class="post-all-">
+            
+        <img src="{{news.image.url}}" >
+    <p><span><b> {{news.category}}</b> /{{news.published_date}}</span><br>
+      {{news.title|truncatewords:13}}<p/>
+   </div>
+   {% endfor %}
+   <!-- <div class="post-all-">
+        
+    <img src="images/Screenshot-3.png">
+<p><span><b>  खेल-कूद</b> / जून 25, 2024, 10:52 बजे</span><br>
+  बद्रीनाथ और केदारनाथ धाम पहुंचे सोनू निगम<p/>
+</div>
+<div class="post-all-">
+        
+<img src="images/Screenshot-3.png" >
+<p><span><b>  खेल-कूद</b>/जून 25, 2024, 10:52 बजे</span><br>
+  बद्रीनाथ और केदारनाथ धाम पहुंचे सोनू निगम.<p/>
+</div>
+<div class="post-all-">
+        
+<img src="images/Screenshot-3.png" width="30%">
+<p><span><b>  खेल-कूद</b>/जून 25, 2024, 10:52 बजे</span><br>
+  बद्रीनाथ और केदारनाथ धाम पहुंचे सोनू निगम<p/>
+</div>
+<div class="post-all-">
+        
+<img src="images/Screenshot-3.png" width="30%">
+<p><span> <b>  खेल-कूद</b> /जून 25, 2024, 10:52 बजे</span><br>
+बद्रीनाथ और केदारनाथ धाम पहुंचे सोनू निगम<p/>
+</div> -->
+
+
+
+
+</div>
+
+{% endblock content %}       
+
+
+   
+          
+          
+   

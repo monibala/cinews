@@ -1,0 +1,210 @@
+{% extends "base.html" %} 
+{% load static %}
+{% block content %}
+<style>
+  .custom-card {
+    height: 100px; /* Adjust the height as needed */
+    overflow: hidden;
+  }
+  .custom-card .img-fluid {
+    height: 100%; /* Ensure the image takes the full height */
+    object-fit: cover;
+  }
+  .custom-card .detail-card-body {
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .custom-card .detail-card-title {
+    margin-bottom: 5px;
+  }
+  .custom-card .detail-card-text {
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+  }
+  .custom-card small {
+    font-size: 0.8rem;
+  }
+  .scroll-container {
+    overflow-y: auto;
+    max-height: 1000px !important;
+    
+  }
+  .fixed-container {
+    position: sticky;
+    top: 0;
+  }
+</style>
+
+    <!-- -------------------bdetail-------- -->
+
+    <div class="container-fluid mt-4 mb-4">
+      <div class="row">
+        <div
+        
+          class="col-md-8 col-sm-12 p-5 shadow-lg bg-body rounded scroll-container"
+        >
+        <p style="color: grey">{{ single_news.published_date }}</p>
+          <p class="h5">
+            {{single_news.title}}
+          </p>
+     
+          <div>
+            <figure class="figure">
+              <img
+                src="{{single_news.image.url}}"
+                class="figure-img img-fluid rounded"
+                alt="..."
+              />
+        
+            </figure>
+          </div>
+        
+   
+          <p>
+         {{single_news.content}}
+          </p>
+        </div>
+        <div class="col-md-4 col-sm-12 mt-0">
+          <div class="post-content">
+            {% for news in news_list|slice:"1" %}
+            <h1>
+                <img src="{{news.image.url}}">
+                <p><span>{{news.title|truncatewords:20}}</span></p>
+            </h1>
+            {% endfor %}
+            {% for news in news_list|slice:"1:" %}
+            <div class="post-all">
+                
+                <img src="{{news.image.url}}" width="30%">
+            <p><span>{{news.published_date}}</span><br>
+                {{news.title|truncatewords:15}}<p/>
+           </div>
+           {% endfor %}
+  </div>
+
+          <!-- <div class="fixed-container">
+            <div class="ps-4 pe-4 pt-0">
+              <img
+                src="https://static.thelallantop.com/images/post/1717166896087_ghosi_loksabha.webp"
+                class="card-img-top detail-card-img-top"
+                alt="Main Image"
+              />
+              <a href="detail.html" style="text-decoration: none">
+                <h6
+                  class="card-title detail-card-title mt-2"
+                  style="color: black"
+                >
+                  गाय के गोबर का ऐसा यूज़, सास-बहू के झगड़े खत्म! गोबर से बनाया
+                  जा सकता है नेचुरल पेंट, घोसी में महिलाओं के एक ग्रुप का
+                  स्टार्टअप
+                </h6></a
+              >
+              <div class="p-3">
+                <div class="d-flex align-items-center mt-1">
+                  <div class="img-container" style="flex: 0 0 50%">
+                    <img
+                      src="https://static.thelallantop.com/images/post/1717605090170_rohit_pant_chahal_tweet_1200.webp?width=600"
+                      alt="Image"
+                      class="img-fluid px-2"
+                    />
+                  </div>
+                  <div
+                    class="content-container mb-2 mt-2"
+                    style="flex: 1 0 60%"
+                  >
+                    <a href="detail.html" style="text-decoration: none">
+                      <p
+                        class="text-center"
+                        style="font-size: 12px; color: black"
+                      >
+                        'एनिमल' में 'कबीर सिंह' को लाने वाले थे संदीप रेड्डी-1
+                      </p></a
+                    >
+                  </div>
+                </div>
+                <div class="d-flex align-items-center mt-1">
+                  <div
+                    class="detail-img-container img-container"
+                    style="flex: 0 0 50%"
+                  >
+                    <img
+                      src="https://static.thelallantop.com/images/post/1717605090170_rohit_pant_chahal_tweet_1200.webp?width=600"
+                      alt="Image"
+                      class="img-fluid px-2"
+                    />
+                  </div>
+                  <div
+                    class="content-container mb-2 mt-2"
+                    style="flex: 1 0 60%"
+                  >
+                    <a href="detail.html" style="text-decoration: none">
+                      <p
+                        class="text-center"
+                        style="font-size: 12px; color: black"
+                      >
+                        'एनिमल' में 'कबीर सिंह' को लाने वाले थे संदीप रेड्डी-1
+                      </p></a
+                    >
+                  </div>
+                </div>
+
+                <div class="d-flex align-items-center mt-1">
+                  <div
+                    class="img-container detail-img-container"
+                    style="flex: 0 0 50%"
+                  >
+                    <img
+                      src="https://static.thelallantop.com/images/post/1717605090170_rohit_pant_chahal_tweet_1200.webp?width=600"
+                      alt="Image"
+                      class="img-fluid px-2"
+                    />
+                  </div>
+                  <div
+                    class="content-container mb-2 mt-2"
+                    style="flex: 1 0 60%"
+                  >
+                    <a href="detail.html" style="text-decoration: none">
+                      <p
+                        class="text-center"
+                        style="font-size: 12px; color: black"
+                      >
+                        'एनिमल' में 'कबीर सिंह' को लाने वाले थे संदीप रेड्डी-1
+                      </p></a
+                    >
+                  </div>
+                </div>
+                <div class="d-flex align-items-center mt-1">
+                  <div
+                    class="img-container detail-img-container"
+                    style="flex: 0 0 50%"
+                  >
+                    <img
+                      src="https://static.thelallantop.com/images/post/1717605090170_rohit_pant_chahal_tweet_1200.webp?width=600"
+                      alt="Image"
+                      class="img-fluid px-2"
+                    />
+                  </div>
+                  <div
+                    class="content-container mb-2 mt-2"
+                    style="flex: 1 0 60%"
+                  >
+                    <a href="detail.html" style="text-decoration: none">
+                      <p
+                        class="text-center"
+                        style="font-size: 12px; color: black"
+                      >
+                        'एनिमल' में 'कबीर सिंह' को लाने वाले थे संदीप रेड्डी-1
+                      </p></a
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div> -->
+        </div>
+  
+      </div>
+    </div>
+  {% endblock content %}

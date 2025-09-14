@@ -1,0 +1,605 @@
+     {% extends "base.html" %} 
+     {% load static %}
+     {% block content %}
+     <style>
+      .news-image {
+         width: 100px; /* Set the desired width */
+         height: 75px; /* Set the desired height */
+         object-fit: cover; /* Ensure the image covers the box */
+     }
+     
+     .news-title {
+         display: -webkit-box;
+         -webkit-line-clamp: 3; /* Limit to 3 lines */
+         -webkit-box-orient: vertical;
+         overflow: hidden;
+         text-overflow: ellipsis;
+         margin: 0;
+     }
+     
+     .news-container .d-flex {
+         align-items: center;
+     }
+     
+     .news-container hr {
+         margin: 0.5rem 0;
+     }
+     
+     </style>
+      <!-- tech card -->
+      <!-- tech page -->
+      <div class="container">
+         <div class="row tech-custom-card">
+            {% for news in breaking_news_list|slice:"1" %}
+            <div class="col-md-5 col-sm-5 col-lg-5">
+               <div class="tech-custom-custom-card-header">
+                  <div
+                     class="tech-custom-entry-thumb1 mb-3"
+                     style="
+                     background-image: url('{{ news.image.url }}');
+                     background-color: rgba(0, 0, 0, 0.09);
+                     "
+                     >
+                     <a
+                        href="{% url 'singlenews' news.slug %}"
+                        ></a>
+                     <h5 class="tech-custom-card-title">
+                        <a href="{% url 'singlenews' news.slug %}"
+                           ><span class="tech-custom-badge tech-custom-badge-danger"
+                           >{{ news.category }}</span
+                           >
+                        {{ news.title|truncatewords:15 }}</a
+                           >
+                     </h5>
+                     <p class="tech-custom-card-text">
+                        <a href="{% url 'singlenews' news.slug %}"
+                           >{{ news.content }}...</a
+                           >
+                     </p>
+                  </div>
+               </div>
+            </div>
+            {% endfor %}
+       
+            <div class="col-md-7">
+               <div class="row">
+                  {% for news in breaking_news_list|slice:"1:5" %}
+                  <div class="col-md-6 col-sm-6 col-lg-6 mb-3">
+                     <a
+                        href="{% url 'singlenews' news.slug %}"
+                        >
+                        <div
+                           class="tech-custom-entry-thumb"
+                           style="
+                           background-image: url('{{news.image.url}}');
+                           "
+                           ></div>
+                     </a>
+                     <h5 class="tech-custom-card-title2">
+                        <span style="font-size: 13px" class="tech-custom-Head1"
+                           >{{ news.category }}</span
+                           ><br />
+                        <p class="tech-custom-card-text1">
+                           <a href="{% url 'singlenews' news.slug %}"
+                              ><span class="tech-custom-badge tech-custom-badge-danger"
+                              >EXCLUSIVE</span
+                              >
+                           {{ news.title|truncatewords:15 }}</a
+                              >
+                        </p>
+                     </h5>
+                  </div>
+                  {% endfor %}
+               </div>
+            </div>
+         </div>
+      </div>
+      <!-- tech page end -->
+      <!-- tech card end -->
+      <!-- main heading and slider -->
+      <div class="container mt-5 mb-5">
+         <div class="row">
+            <div id="carouselExampleCaptions" class="carousel slide col-md-8" data-bs-ride="carousel">
+               <div class="carousel-indicators">
+                   {% for news in without_breaking_newslist %}
+                   <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="{{ forloop.counter0 }}" class="{% if forloop.first %}active{% endif %}" aria-current="{% if forloop.first %}true{% endif %}" aria-label="Slide {{ forloop.counter }}"></button>
+                   {% endfor %}
+               </div>
+               <div class="carousel-inner">
+                   {% for news in without_breaking_newslist %}
+                   <div class="carousel-item {% if forloop.first %}active{% endif %}" style="height:470px;width:100%;object-fit:cover;">
+                       <img src="{{ news.image.url }}" class="d-block w-100" alt="...">
+                       <div class="carousel-caption d-none d-md-block">
+                           <h3 style="color: white; font-weight: bold; display: -webkit-box; -webkit-line-clamp: 2;">
+                               <a href="{% url 'singlenews' news.slug %}" style="text-decoration: none; color: white">{{ news.title|truncatewords:15 }}</a>
+                           </h3>
+                       </div>
+                   </div>
+                   {% endfor %}
+               </div>
+               <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="prev">
+                   <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                   <span class="visually-hidden">Previous</span>
+               </button>
+               <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="next">
+                   <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                   <span class="visually-hidden">Next</span>
+               </button>
+           </div>
+           <div class="col-lg-4 news-container">
+            <div class="container d-flex align-items-left overflow-scroll" style="height: 34vw">
+                <div>
+                    {% for news in news_list %}
+                    <div class="d-flex w-100 mb-3 align-items-start news-item">
+                        <div class="flex-shrink-0 me-3">
+                            <img class="img-fluid news-image" src="{{ news.image.url }}" alt="{{ news.title }}">
+                        </div>
+                        <div class="flex-grow-1">
+                            <a href="{% url 'singlenews' news.slug %}" style="text-decoration: none; color: black;">
+                                <p class="h6 ms-0 news-title">{{ news.title|truncatewords:15 }}</p>
+                            </a>
+                        </div>
+                    </div>
+                    <hr />
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        
+           
+            <!-- <div class="col-lg-4 news-container">
+               <div
+                  class="container d-flex align-items-left overflow-auto"
+                  style="height: 34vw"
+                  >
+                  <div>
+                     {% for news in news_list %}
+                     <div class="d-flex w-0">
+                        <div>
+                           <img
+                              class="img-fluid w-70 h-75"
+                              src="{{news.image.url}}"
+                              />
+                        </div>
+                        <div>
+                           <a href="{% url 'singlenews' news.slug %}">
+                              <p class="h6 ms-" style="color: black">
+                                 {{news.title|truncatewords:15 }}
+                              </p>
+                           </a>
+                        </div>
+                     </div>
+                     <hr />
+                     {% endfor %}
+                  
+                  
+                  </div>
+               </div>
+            </div> -->
+         </div>
+      </div>
+      <!-- main heading and slider end-->
+      <!-- news section card -->
+      <div class="container mt-3">
+         <h2 class="m-2 me-4 " >
+            टॉप शो
+         </h2>
+         <div class="d-flex flex-wrap justify-content-center">
+            <!-- <------------card-1------------------>
+            <div
+               class="card section-card mx-2 shadow-lg p-1 mb-5 bg-white rounded shadow-lg p-1 mb-5 bg-white rounded"
+               style="width: 22rem"
+               >
+               {% for news in news_list|slice:"1" %}
+               <img
+                  src="{{news.image.url}}"
+                  class="card-img-top section-card-img-top"
+                  alt="..."
+                  style="width:100%; height:200px; object-fit:cover;"
+                  />
+               <div class="section-card-body card-body">
+                  <a href="{% url 'singlenews' news.slug %}"  style="text-decoration: none;">
+                     <h5 class="card-title" style="color: black;">
+                      {{news.title|truncatewords:15}}
+                   
+                     </h5>
+                  </a>
+                  <hr />
+                  {% endfor %}
+                  {% for news in news_list|slice:"1:4" %}
+                  <div class="container d-flex align-items-left">
+                     <div
+                        class="section-img-container img-container"
+                        style="flex: 0 0 50%"
+                        >
+                        <img
+                           src="{{news.image.url}}"
+                           alt="Image"
+                           class="img-fluid"
+                           style="width: 100%; height: 80px; object-fit: cover;"
+                           />
+                     </div>
+                     <div class="content-container mb-2 mt-2" style="flex: 1 0 60%">
+                        <a href="{% url 'singlenews' news.slug %}" style="text-decoration: none;">
+                           <p class="text-center" style="color: black;">
+                          {{news.title|truncatewords:15}}
+                           </p>
+                        <a href="{% url 'singlenews' news.slug %}" style="text-decoration: none;"></a>
+                     </div>
+                  </div>
+                  <hr />
+                 {% endfor %}
+              
+                  <a href="/news-update/" class="btn btn-primary">Explore More</a>
+               </div>
+            </div>
+            <!-- //////////////////card--2/////////// -->
+            <div
+               class="card section-card mx-2 shadow-lg p-1 mb-5 bg-white rounded shadow-lg p-1 mb-5 bg-white rounded"
+               style="width: 22rem"
+               >
+               {% for news in news_list|slice:"4:5" %}
+               <img
+                  src="{{news.image.url}}"
+                  class="section-card-img-top card-img-top"
+                  alt="..."
+                  style="width:100%; height:200px; object-fit:cover;"
+                  />
+               <div class="section-card-body card-body">
+                  <a href="{% url 'singlenews' news.slug %}"  style="text-decoration: none;">
+                     <h5 class="section-card-title card-title" style="color: black;">
+                      {{news.title|truncatewords:15}}
+                     </h5>
+                  </a>
+                  <hr />
+                  {% endfor %}
+                  {% for news in news_list|slice:"5:8" %}
+                  <div class="container d-flex align-items-left">
+                     <div
+                        class="img-container section-img-container"
+                        style="flex: 0 0 50%"
+                        >
+                        <img
+                           src="{{news.image.url}}"
+                           alt="Image"
+                           class="img-fluid"
+                           style="width: 100%; height: 80px; object-fit: cover;"
+                           />
+                     </div>
+                     <div class="content-container mb-2" style="flex: 1 0 60%">
+                        <a href="{% url 'singlenews' news.slug %}" style="text-decoration: none;">
+                           <p class="text-center mt-2" style="color: black;">
+                           {{news.title|truncatewords:15}}
+                           </p>
+                        </a>
+                     </div>
+                  </div>
+                  <hr />
+                {% endfor %}
+                  <a href="/news-update/" class="btn btn-primary">Explore more</a>
+               </div>
+            </div>
+            <!-- ///////////////////card--3/////////// -->
+            <div
+               class="section-card card mx-2 shadow-lg p-1 mb-5 bg-white rounded shadow-lg p-1 mb-5 bg-white rounded"
+               style="width: 22rem"
+               >
+               {% for news in news_list|slice:"8:9" %}
+               <img
+                  src="{{news.image.url}}"
+                  class="section-card-img-top card-img-top"
+                  alt="..."
+                  style="width:100%; height:200px; object-fit:cover;"
+                  />
+               <div class="card-body section-card-body">
+                  <a href="{% url 'singlenews' news.slug %}"  style="text-decoration: none;">
+                     <h5 class="section-card-title  card-title" style="color: black;">
+                     {{news.title|truncatewords:15}}
+                     </h5>
+                  </a>
+                  <hr />
+                  {% endfor %}
+                  {% for news in news_list|slice:"9:12" %}
+                  <div class="container d-flex align-items-left">
+                     <div
+                        class="img-container section-img-container"
+                        style="flex: 0 0 50%"
+                        >
+                        <img
+                           src="{{news.image.url}}"
+                           alt="Image"
+                           class="img-fluid"
+                           style="width: 100%; height: 80px; object-fit: cover;"
+                           />
+                     </div>
+                     <div class="content-container mb-2" style="flex: 1 0 60%">
+                        <a href="{% url 'singlenews' news.slug %}" style="text-decoration: none;">
+                           <p class="text-center mt-2" style="color:  black;">
+                             {{news.title|truncatewords:15}}
+                           </p>
+                        </a>
+                     </div>
+                  </div>
+                  <hr />
+              {% endfor %}
+                  <a href="/news-update/" class="btn btn-primary">Explore More</a>
+               </div>
+            </div>
+         </div>
+      </div>
+      <!-- newscard end -->
+      <!-- -------------------big-card-------- -->
+      <!-- main  -->
+      <div class="  flex mt-2 mb-5 px-5" style="  background-color: #0c6157; width: 100%;border: 1px solid red;">
+         <div class="row ">
+            {% for news in breaking_news_list|slice:"1" %}
+            <div class="col-md-7 col-sm-12 main-content ">
+               <div class="rounded float-start m-1">
+                  <img
+                     src="{{news.image.url}}"
+                     class="big-cardcard-img-top"
+                     alt="Main Image"
+                     style="height: 400px;"
+                     />
+                  <a href="{% url 'singlenews' news.slug %}" style="text-decoration: none;">
+                     <h5 class="big-cardcard-title mt-3 text-white" style=" display: -webkit-box;
+                        -webkit-line-clamp: 2;
+                        -webkit-box-orient: vertical;
+                        overflow: auto;
+                        text-overflow: ellipsis;
+                        max-height: 3em; 
+                        line-height: 1.8em;">
+                       {{news.title}}
+                     </h5>
+                  </a>
+               </div>
+            </div>
+            {% endfor %}
+            <div
+               style="max-height: 70vh; overflow-y: scroll; scrollbar-width: none"
+               class="col-md-5 col-sm-12"
+               >
+               <!-- ==============card-1==================== -->
+               <!-- <div class="big-cardcard mb-3" >
+                  <div style="max-height: auto;" class="row g-0">
+                     <div  class="col-5 col-sm-5 col-md-5">
+                        <img style="height: 100%;" src="https://static.thelallantop.com/images/post/1717166896087_ghosi_loksabha.webp" class="img-fluid rounded-start" alt="..." />
+                     </div>
+                     <div class="col-7 col-sm-7 col-md-7" style="  background-color: #0c6157; color: aliceblue;">
+                        <div class="big-cardcard-body height-edit">
+                           <a href="detail.html" style="text-decoration: none;">
+                              <h6 class="big-cardcard-text " style="color: white;   display: -webkit-box;
+                                 -webkit-line-clamp: 4;
+                                 -webkit-box-orient: vertical;
+                                 overflow: auto;
+                                 text-overflow: ellipsis;
+                                 max-height: 8em; /* Approximately two lines */
+                                 line-height: 1.2em;">
+                                 दी लल्लनटॉप शो: लोकसभा स्पीकर पर राजनाथ सिंह के घर दी लल्लनटॉप शो: लोकसभा स्पीकर पर राजनाथ सिंह के घर दी 
+                                 दी लल्लनटॉप शो: लोकसभा स्पीकर पर राजनाथ सिंह के घर दी लल्लनटॉप शो: लोकसभा स्पीकर पर राजनाथ सिंह के घर दी 
+                              </h6>
+                           </a>
+                           </p>
+                        </div>
+                     </div>
+                  </div>
+               </div> -->
+               <!-- =================card-2====================== -->
+               <!-- {% for news in breaking_news_list|slice:"1:" %}
+               <div class="big-cardcard mb-3" >
+                  <div style="max-height: auto;" class="row g-0">
+                     <div  class="col-5 col-sm-5 col-md-5">
+                        <img style="height: 100%;" src="{{news.image.url}}" class="img-fluid rounded-start" alt="..." />
+                     </div>
+                     <div class="col-7 col-sm-7 col-md-7" style="  background-color: #0c6157; color: aliceblue;">
+                        <div class="big-cardcard-body height-edit">
+                           <a href="detail.html" style="text-decoration: none;">
+                              <h6 class="big-cardcard-text " style="color: white;display: -webkit-box;
+                                 -webkit-line-clamp: 4;
+                                 -webkit-box-orient: vertical;
+                                 overflow: auto;
+                                 text-overflow: ellipsis;
+                                 max-height: 8em; /* Approximately two lines */
+                                 line-height: 1.2em;">
+                                 {{news.title}}
+                              </h6>
+                           </a>
+                           </p>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            {% endfor %} -->
+            {% for news in breaking_news_list|slice:"1:" %}
+<div class="big-cardcard mb-2"> <!-- Reduced margin-bottom to decrease gap between cards -->
+    <div class="row g-0">
+        <div class="col-5 col-sm-5 col-md-5">
+            <img src="{{ news.image.url }}" class="img-fluid rounded-start" alt="News Image" style="height: 150px; width: 100%; object-fit: cover;" /> <!-- Adjusted height -->
+        </div>
+        <div class="col-7 col-sm-7 col-md-7" style="background-color: #0c6157; color: aliceblue;">
+            <div class="big-cardcard-body height-edit">
+                <a href="detail.html" style="text-decoration: none;">
+                    <h6 class="big-cardcard-text" style="color: white; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis; max-height: 4.8em; line-height: 1.2em;">
+                        {{ news.title }}
+                    </h6>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endfor %}
+
+            </div>
+         </div>
+      </div>
+      <!-- --------------------big-card-end-------------------- -->
+      <!-- carousal -->
+      <div class="container shadow rounded main">
+         <div class="owl-carousel owl-theme">
+            <div class="carousal-item">
+               <div class="card carousal-card">
+                  <img
+                     src="https://akm-img-a-in.tosshub.com/sites/visualstory/lallantop/uploads/2024/05/cropped-10-9.jpeg?size=200:267"
+                     alt="Card Image 1"
+                     class="img-fluid"
+                     />
+                  <a href="detail.html" style=" text-decoration: none;">
+                     <p class="h6" style="color: black;">अंतरिक्ष यात्रा के लिए कितने पैसे चाहिए?</p>
+                     <p style="color: black;">न्यूज़</p>
+                  </a>
+               </div>
+            </div>
+            <div class="carousal-item">
+               <div class="card carousal-card">
+                  <img
+                     src="https://akm-img-a-in.tosshub.com/sites/visualstory/lallantop/uploads/2024/05/cropped-10-9.jpeg?size=200:267"
+                     alt="Card Image 2"
+                     />
+                  <a href="detail.html" style=" text-decoration: none;">
+                     <p class="h6" style="color: black;">अंतरिक्ष यात्रा के लिए कितने पैसे चाहिए?</p>
+                     <p style="color: black;">न्यूज़</p>
+                  </a>
+               </div>
+            </div>
+            <div class="carousal-item">
+               <div class="card carousal-card">
+                  <img
+                     src="https://akm-img-a-in.tosshub.com/sites/visualstory/lallantop/uploads/2024/05/cropped-10-9.jpeg?size=200:267"
+                     alt="Card Image 3"
+                     />
+                  <a href="detail.html" style=" text-decoration: none;">
+                     <p class="h6" style="color: black;">अंतरिक्ष यात्रा के लिए कितने पैसे चाहिए?</p>
+                     <p style="color: black;">न्यूज़</p>
+                  </a>
+               </div>
+            </div>
+            <div class="carousal-item">
+               <div class="card carousal-card">
+                  <img
+                     src="https://akm-img-a-in.tosshub.com/sites/visualstory/lallantop/uploads/2024/05/cropped-10-9.jpeg?size=200:267"
+                     alt="Card Image 4"
+                     />
+                  <a href="detail.html" style=" text-decoration: none;">
+                     <p class="h6" style="color: black;">अंतरिक्ष यात्रा के लिए कितने पैसे चाहिए?</p>
+                     <p style="color: black;">न्यूज़</p>
+                  </a>
+               </div>
+            </div>
+            <div class="carousal-item">
+               <div class="card carousal-card">
+                  <img
+                     src="https://akm-img-a-in.tosshub.com/sites/visualstory/lallantop/uploads/2024/05/cropped-10-9.jpeg?size=200:267"
+                     alt="Card Image 5"
+                     />
+                  <a href="detail.html" style=" text-decoration: none;">
+                     <p class="h6" style="color: black;">अंतरिक्ष यात्रा के लिए कितने पैसे चाहिए?</p>
+                     <p style="color: black;">न्यूज़</p>
+                  </a>
+               </div>
+            </div>
+            <div class="carousal-item">
+               <div class="card carousal-card">
+                  <img
+                     src="https://akm-img-a-in.tosshub.com/sites/visualstory/lallantop/uploads/2024/06/cropped-3-2.jpg?size=200:267"
+                     alt="Card Image 6"
+                     />
+                  <a href="detail.html" style=" text-decoration: none;">
+                     <p class="h6" style="color: black;">अंतरिक्ष यात्रा के लिए कितने पैसे चाहिए?</p>
+                     <p style="color: black;">न्यूज़</p>
+                  </a>
+               </div>
+            </div>
+         </div>
+      </div>
+      <!-- -----------------------newssection--------------------- -->
+      {% for category in news_categories %}
+      <div class="container mt-3">
+          <h1 class="m-2 me-4">{{ category.name }}</h1>
+          <div class="d-flex flex-wrap justify-content-center">
+              <!-- Card 1 -->
+              <div class="card section-card mx-2 shadow-lg p-1 mb-5 bg-white rounded" style="width: 22rem">
+                  {% for news in category.ordered_news_set|slice:"0:1" %}
+                      <img src="{{ news.image.url }}" class="card-img-top section-card-img-top" alt="..." style="width:100%; height:200px; object-fit:cover;">
+                      <div class="section-card-body card-body">
+                          <a href="{% url 'singlenews' news.slug %}" style="text-decoration: none;">
+                              <h5 class="card-title" style="color: black;">{{ news.title|truncatewords:10 }}</h5>
+                          </a>
+                          <hr />
+                      {% endfor %}
+                  
+                      {% for news in category.ordered_news_set|slice:"1:4" %}
+                          <div class="container d-flex align-items-left">
+                              <div class="section-img-container img-container" style="flex: 0 0 50%">
+                                  <img src="{{ news.image.url }}" alt="Image" class="img-fluid" style="width: 100%; height: 100px; object-fit: cover;">
+                              </div>
+                              <div class="content-container mb-2 mt-2" style="flex: 1 0 60%">
+                                  <a href="{% url 'singlenews' news.slug %}" style="text-decoration: none;">
+                                      <p class="text-center" style="color: black;">{{ news.title|truncatewords:10 }}</p>
+                                  </a>
+                              </div>
+                          </div>
+                          <hr />
+                      {% endfor %}
+                      <a href="" class="btn btn-primary">Explore More</a>
+                  </div>
+              </div>
+              <!-- Card 2 -->
+              <div class="card section-card mx-2 shadow-lg p-1 mb-5 bg-white rounded" style="width: 22rem">
+                  {% for news in category.ordered_news_set|slice:"4:5" %}
+                      <img src="{{ news.image.url }}" class="section-card-img-top card-img-top" alt="..." style="width:100%; height:200px; object-fit:cover;">
+                      <div class="section-card-body card-body">
+                          <a href="{% url 'singlenews' news.slug %}" style="text-decoration: none;">
+                              <h5 class="section-card-title card-title" style="color: black;">{{ news.title|truncatewords:10 }}</h5>
+                          </a>
+                          <hr />
+                      {% endfor %}
+                      {% for news in category.ordered_news_set|slice:"5:8" %}
+                          <div class="container d-flex align-items-left">
+                              <div class="img-container section-img-container" style="flex: 0 0 50%">
+                                  <img src="{{ news.image.url }}" alt="Image" class="img-fluid" style="width: 100%; height: 100px; object-fit: cover;">
+                              </div>
+                              <div class="content-container mb-2" style="flex: 1 0 60%">
+                                  <a href="{% url 'singlenews' news.slug %}" style="text-decoration: none;">
+                                      <p class="text-center mt-2" style="color: black;">{{ news.title|truncatewords:10 }}</p>
+                                  </a>
+                              </div>
+                          </div>
+                          <hr />
+                      {% endfor %}
+                      <a href="" class="btn btn-primary">Explore more</a>
+                  </div>
+              </div>
+              <!-- Card 3 -->
+              <div class="section-card card mx-2 shadow-lg p-1 mb-5 bg-white rounded" style="width: 22rem">
+                  {% for news in category.ordered_news_set|slice:"8:9" %}
+                      <img src="{{ news.image.url }}" class="section-card-img-top card-img-top" alt="..." style="width:100%; height:200px; object-fit:cover;">
+                      <div class="card-body section-card-body">
+                          <a href="{% url 'singlenews' news.slug %}" style="text-decoration: none;">
+                              <h5 class="section-card-title card-title" style="color: black;">{{ news.title|truncatewords:10 }}</h5>
+                          </a>
+                          <hr />
+                      {% endfor %}
+                      {% for news in category.ordered_news_set|slice:"9:12" %}
+                          <div class="container d-flex align-items-left">
+                              <div class="img-container section-img-container" style="flex: 0 0 50%">
+                                  <img src="{{ news.image.url }}" alt="Image" class="img-fluid" style="width: 100%; height: 100px; object-fit: cover;">
+                              </div>
+                              <div class="content-container mb-2" style="flex: 1 0 60%">
+                                  <a href="{% url 'singlenews' news.slug %}" style="text-decoration: none;">
+                                      <p class="text-center mt-2" style="color: black;">{{ news.title|truncatewords:10 }}</p>
+                                  </a>
+                              </div>
+                          </div>
+                          <hr />
+                      {% endfor %}
+                      <a href="" class="btn btn-primary">Explore More</a>
+                  </div>
+              </div>
+          </div>
+      </div>
+  {% endfor %}
+  
+  
+   
+    
+ {% endblock content %}

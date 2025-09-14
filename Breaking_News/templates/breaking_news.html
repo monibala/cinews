@@ -1,0 +1,565 @@
+{% extends "base.html" %} 
+{% load static %}
+{% block content %}
+    <div class="container">
+      <div class="row tech-custom-card">
+        {% for news in breaking_news_list|slice:"1" %}
+        <div class="col-md-5 col-sm-5 col-lg-5">
+           <div class="tech-custom-custom-card-header">
+              <div
+                 class="tech-custom-entry-thumb1 mb-3"
+                 style="
+                 background-image: url('{{news.image.url}}');
+                 background-color: rgba(0, 0, 0, 0.09);
+                 "
+                 >
+                 <a
+                    href="{% url 'singlenews' news.slug %}"
+                    ></a>
+                 <h5 class="tech-custom-card-title">
+                    <a href="{% url 'singlenews' news.slug %}"
+                       ><span class="tech-custom-badge tech-custom-badge-danger"
+                       >{{ news.category }}</span
+                       >
+                    {{ news.title }}</a
+                       >
+                 </h5>
+                 <p class="tech-custom-card-text">
+                    <a href="{% url 'singlenews' news.slug %}"
+                       >{{ news.content }}...</a
+                       >
+                 </p>
+              </div>
+           </div>
+        </div>
+        {% endfor %}
+        <!-- {% for news in breaking_news_list %}
+           <li>
+               <h2>{{ news.title }}</h2>
+               <p>{{ news.content }}</p>
+               <small>Published on: {{ news.published_date }}</small>
+           </li>
+           {% endfor %} -->
+        <div class="col-md-7">
+           <div class="row">
+              {% for news in breaking_news_list|slice:"1:5" %}
+              <div class="col-md-6 col-sm-6 col-lg-6 mb-3">
+                 <a
+                    href="{% url 'singlenews' news.slug %}"
+                    >
+                    <div
+                       class="tech-custom-entry-thumb"
+                       style="
+                       background-image: url('{{news.image.url}}');
+                       "
+                       ></div>
+                 </a>
+                 <h5 class="tech-custom-card-title2">
+                    <span style="font-size: 13px" class="tech-custom-Head1"
+                       >{{ news.category }}</span
+                       ><br />
+                    <p class="tech-custom-card-text1">
+                       <a href="{% url 'singlenews' news.slug %}"
+                          ><span class="tech-custom-badge tech-custom-badge-danger"
+                          >EXCLUSIVE</span
+                          >
+                       {{ news.title }}</a
+                          >
+                    </p>
+                 </h5>
+              </div>
+              {% endfor %}
+        
+           </div>
+        </div>
+     </div>
+    </div>
+
+
+    <!-- news section card -->
+    <div class="container mt-3">
+      <h2 class="m-2 me-4 " >
+        Top news</h2>
+  <div class="d-flex flex-wrap justify-content-center">
+    <!-- <------------card-1------------------>
+    <div
+      class="card section-card mx-2 shadow-lg p-1 mb-5 bg-white rounded shadow-lg p-1 mb-5 bg-white rounded"
+      style="width: 22rem"
+    >
+      <img
+        src="https://static.thelallantop.com/images/post/1717575551323_lok_sabha_election_results_2024_(1).webp?width=600"
+        class="card-img-top section-card-img-top"
+        alt="..."
+      />
+      <div class="section-card-body card-body">
+        <a href="detail.html"  style="text-decoration: none;">
+        <h5 class="card-title" style="color: black;">
+          ''जब तक शाहरुख-सलमान हैं, हमें मास्क वाले सुपरहीरोज़ की ज़रूरत
+          नहीं''-अनुराग कश्यप
+        </h5></a>
+        <hr />
+
+        <div class="container d-flex align-items-left">
+          <div
+            class="section-img-container img-container"
+            style="flex: 0 0 50%"
+          >
+            <img
+              src="https://static.thelallantop.com/images/post/1717605090170_rohit_pant_chahal_tweet_1200.webp?width=600"
+              alt="Image"
+              class="img-fluid"
+            />
+          </div>
+          <div class="content-container mb-2 mt-2" style="flex: 1 0 60%">
+            <a href="demo.html" style="text-decoration: none;">
+            <p class="text-center" style="color: black;">
+              'एनिमल' में 'कबीर सिंह' को लाने वाले थे संदीप रेड्डी
+            </p>  <a href="detail.html" style="text-decoration: none;"></a>
+          </div>
+        </div>
+        <hr />
+        <div class="container d-flex align-items-left">
+          <div
+            class="img-container section-img-container"
+            style="flex: 0 0 50%"
+          >
+            <img
+              src="https://www.thelallantop.com/_next/image?url=https%3A%2F%2Fstatic.thelallantop.com%2Fimages%2Fpost%2F1717505939179_444784107_1557854164760085_1961879455646583662_n.webp%3Fwidth%3D200&w=2048&q=75"
+              alt="Image"
+              class="img-fluid"
+            />
+          </div>
+          <div class="content-container mb-2 mt-2" style="flex: 1 0 60%">
+            <a href="detail.html" style="text-decoration: none;">
+            <p class="text-center" style="color: black;">
+              'एनिमल' में 'कबीर सिंह' को लाने वाले थे संदीप रेड्डी
+            </p> </a>
+          </div>
+        </div>
+        <hr />
+        <div class="container d-flex align-items-left">
+          <div
+            class="img-container section-img-container"
+            style="flex: 0 0 50%"
+          >
+            <img
+              src="https://www.thelallantop.com/_next/image?url=https%3A%2F%2Fstatic.thelallantop.com%2Fimages%2Fpost%2F1717505939179_444784107_1557854164760085_1961879455646583662_n.webp%3Fwidth%3D200&w=2048&q=75"
+              alt="Image"
+              class="img-fluid"
+            />
+          </div>
+          <div class="content-container mb-2 mt-2" style="flex: 1 0 60%">
+            <a href="demo.html" style="text-decoration: none;">
+            <p class="text-center" style="color: black;">
+              'एनिमल' में 'कबीर सिंह' को लाने वाले थे संदीप रेड्डी
+            </p>  <a href="detail.html" style="text-decoration: none;"></a>
+          </div>
+        </div>
+        <hr />
+        <a href="detail.html" class="btn btn-primary">Explore More</a>
+      </div>
+    </div>
+
+    <!-- //////////////////card--2/////////// -->
+    <div
+      class="card section-card mx-2 shadow-lg p-1 mb-5 bg-white rounded shadow-lg p-1 mb-5 bg-white rounded"
+      style="width: 22rem"
+    >
+      <img
+        src="https://static.thelallantop.com/images/post/1717605090170_rohit_pant_chahal_tweet_1200.webp?width=600"
+        class="section-card-img-top card-img-top"
+        alt="..."
+      />
+      <div class="section-card-body card-body">
+        <a href="detail.html"  style="text-decoration: none;">
+        <h5 class="section-card-title card-title" style="color: black;">
+          ''जब तक शाहरुख-सलमान हैं, हमें मास्क वाले सुपरहीरोज़ की ज़रूरत
+          नहीं''-अनुराग कश्यप
+        </h5></a>
+        <hr />
+       
+        <div class="container d-flex align-items-left">
+          <div
+            class="img-container section-img-container"
+            style="flex: 0 0 50%"
+          >
+            <img
+              src="https://www.thelallantop.com/_next/image?url=https%3A%2F%2Fstatic.thelallantop.com%2Fimages%2Fpost%2F1717505939179_444784107_1557854164760085_1961879455646583662_n.webp%3Fwidth%3D200&w=2048&q=75"
+              alt="Image"
+              class="img-fluid"
+            />
+          </div>
+          <div class="content-container mb-2" style="flex: 1 0 60%">
+           <a href="detail.html" style="text-decoration: none;">
+            <p class="text-center mt-2" style="color: black;">
+              'एनिमल' में 'कबीर सिंह' को लाने वाले थे संदीप रेड्डी
+            </p></a>
+          </div>
+        </div>
+        <hr />
+        <div class="container d-flex align-items-left">
+          <div
+            class="section-img-container img-container"
+            style="flex: 0 0 50%"
+          >
+            <img
+              src="https://static.thelallantop.com/images/post/1717595008401_maharashtra_politics.webp?width=600"
+              alt="Image"
+              class="img-fluid"
+            />
+          </div>
+          <div class="content-container mb-2" style="flex: 1 0 60%">
+            <a href="detail.html" style="text-decoration: none;">
+             <p class="text-center mt-2" style="color: black;">
+               'एनिमल' में 'कबीर सिंह' को लाने वाले थे संदीप रेड्डी
+             </p></a>
+           </div>
+        </div>
+        <hr />
+        <div class="container d-flex align-items-left">
+          <div
+            class="section-img-container img-container"
+            style="flex: 0 0 50%"
+          >
+            <img
+              src="https://www.thelallantop.com/_next/image?url=https%3A%2F%2Fstatic.thelallantop.com%2Fimages%2Fpost%2F1717505939179_444784107_1557854164760085_1961879455646583662_n.webp%3Fwidth%3D200&w=2048&q=75"
+              alt="Image"
+              class="img-fluid"
+            />
+          </div>
+          <div class="content-container mb-2" style="flex: 1 0 60%">
+            <a href="detail.html" style="text-decoration: none;">
+             <p class="text-center mt-2" style="color: black;">
+               'एनिमल' में 'कबीर सिंह' को लाने वाले थे संदीप रेड्डी
+             </p></a>
+           </div>
+        </div>
+        <hr />
+        <a href="detail.html" class="btn btn-primary">Explore more</a>
+      </div>
+    </div>
+
+    <!-- ///////////////////card--3/////////// -->
+    <div
+      class="section-card card mx-2 shadow-lg p-1 mb-5 bg-white rounded shadow-lg p-1 mb-5 bg-white rounded"
+      style="width: 22rem"
+    >
+      <img
+        src="https://static.thelallantop.com/images/post/1717605915082_nara_lokesh.webp?width=600"
+        class="section-card-img-top card-img-top"
+        alt="..."
+      />
+      <div class="card-body section-card-body">
+        <a href="detail.html"  style="text-decoration: none;">
+        <h5 class="section-card-title  card-title" style="color: black;">
+          ''जब तक शाहरुख-सलमान हैं, हमें मास्क वाले सुपरहीरोज़ की ज़रूरत
+          नहीं''-अनुराग कश्यप
+        </h5></a>
+        <hr />
+       
+        <div class="container d-flex align-items-left">
+          <div
+            class="img-container section-img-container"
+            style="flex: 0 0 50%"
+          >
+            <img
+              src="https://www.thelallantop.com/_next/image?url=https%3A%2F%2Fstatic.thelallantop.com%2Fimages%2Fpost%2F1717601904474_kejriwal-bail.webp%3Fwidth%3D200&w=2048&q=75"
+              alt="Image"
+              class="img-fluid"
+            />
+          </div>
+          <div class="content-container mb-2" style="flex: 1 0 60%">
+            <a href="detail.html" style="text-decoration: none;">
+            <p class="text-center mt-2" style="color:  black;">
+              'एनिमल' में 'कबीर सिंह' को लाने वाले थे संदीप रेड्डी
+            </p></a>
+          </div>
+        </div>
+        <hr />
+        <div class="container d-flex align-items-left">
+          <div
+            class="img-container section-img-container"
+            style="flex: 0 0 50%"
+          >
+            <img
+              src="https://www.thelallantop.com/_next/image?url=https%3A%2F%2Fstatic.thelallantop.com%2Fimages%2Fpost%2F1717505939179_444784107_1557854164760085_1961879455646583662_n.webp%3Fwidth%3D200&w=2048&q=75"
+              alt="Image"
+              class="img-fluid"
+            />
+          </div>
+          <div class="content-container mb-2" style="flex: 1 0 60%">
+            <a href="detail.html" style="text-decoration: none;">
+            <p class="text-center mt-2" style="color:  black;">
+              'एनिमल' में 'कबीर सिंह' को लाने वाले थे संदीप रेड्डी
+            </p></a>
+          </div>
+        </div>
+        <hr />
+        <div class="container d-flex align-items-left">
+          <div
+            class="img-container section-img-container"
+            style="flex: 0 0 50%"
+          >
+            <img
+              src="https://www.thelallantop.com/_next/image?url=https%3A%2F%2Fstatic.thelallantop.com%2Fimages%2Fpost%2F1717505939179_444784107_1557854164760085_1961879455646583662_n.webp%3Fwidth%3D200&w=2048&q=75"
+              alt="Image"
+              class="img-fluid"
+            />
+          </div>
+          <div class="content-container mb-2" style="flex: 1 0 60%">
+            <a href="detail.html" style="text-decoration: none;">
+            <p class="text-center mt-2" style="color:  black;">
+              'एनिमल' में 'कबीर सिंह' को लाने वाले थे संदीप रेड्डी
+            </p></a>
+          </div>
+        </div>
+        <hr />
+        <a href="detail.html" class="btn btn-primary">Explore More</a>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="container mt-3">
+  <h2 class="m-2 me-4 " >
+    Hot News</h2>
+<div class="d-flex flex-wrap justify-content-center">
+<!-- <------------card-1------------------>
+<div
+  class="card section-card mx-2 shadow-lg p-1 mb-5 bg-white rounded shadow-lg p-1 mb-5 bg-white rounded"
+  style="width: 22rem"
+>
+  <img
+    src="https://static.thelallantop.com/images/post/1717575551323_lok_sabha_election_results_2024_(1).webp?width=600"
+    class="card-img-top section-card-img-top"
+    alt="..."
+  />
+  <div class="section-card-body card-body">
+    <a href="detail.html"  style="text-decoration: none;">
+    <h5 class="card-title" style="color: black;">
+      ''जब तक शाहरुख-सलमान हैं, हमें मास्क वाले सुपरहीरोज़ की ज़रूरत
+      नहीं''-अनुराग कश्यप
+    </h5></a>
+    <hr />
+
+    <div class="container d-flex align-items-left">
+      <div
+        class="section-img-container img-container"
+        style="flex: 0 0 50%"
+      >
+        <img
+          src="https://static.thelallantop.com/images/post/1717605090170_rohit_pant_chahal_tweet_1200.webp?width=600"
+          alt="Image"
+          class="img-fluid"
+        />
+      </div>
+      <div class="content-container mb-2 mt-2" style="flex: 1 0 60%">
+        <a href="demo.html" style="text-decoration: none;">
+        <p class="text-center" style="color: black;">
+          'एनिमल' में 'कबीर सिंह' को लाने वाले थे संदीप रेड्डी
+        </p>  <a href="detail.html" style="text-decoration: none;"></a>
+      </div>
+    </div>
+    <hr />
+    <div class="container d-flex align-items-left">
+      <div
+        class="img-container section-img-container"
+        style="flex: 0 0 50%"
+      >
+        <img
+          src="https://www.thelallantop.com/_next/image?url=https%3A%2F%2Fstatic.thelallantop.com%2Fimages%2Fpost%2F1717505939179_444784107_1557854164760085_1961879455646583662_n.webp%3Fwidth%3D200&w=2048&q=75"
+          alt="Image"
+          class="img-fluid"
+        />
+      </div>
+      <div class="content-container mb-2 mt-2" style="flex: 1 0 60%">
+        <a href="detail.html" style="text-decoration: none;">
+        <p class="text-center" style="color: black;">
+          'एनिमल' में 'कबीर सिंह' को लाने वाले थे संदीप रेड्डी
+        </p> </a>
+      </div>
+    </div>
+    <hr />
+    <div class="container d-flex align-items-left">
+      <div
+        class="img-container section-img-container"
+        style="flex: 0 0 50%"
+      >
+        <img
+          src="https://www.thelallantop.com/_next/image?url=https%3A%2F%2Fstatic.thelallantop.com%2Fimages%2Fpost%2F1717505939179_444784107_1557854164760085_1961879455646583662_n.webp%3Fwidth%3D200&w=2048&q=75"
+          alt="Image"
+          class="img-fluid"
+        />
+      </div>
+      <div class="content-container mb-2 mt-2" style="flex: 1 0 60%">
+        <a href="demo.html" style="text-decoration: none;">
+        <p class="text-center" style="color: black;">
+          'एनिमल' में 'कबीर सिंह' को लाने वाले थे संदीप रेड्डी
+        </p>  <a href="detail.html" style="text-decoration: none;"></a>
+      </div>
+    </div>
+    <hr />
+    <a href="detail.html" class="btn btn-primary">Explore More</a>
+  </div>
+</div>
+
+<!-- //////////////////card--2/////////// -->
+<div
+  class="card section-card mx-2 shadow-lg p-1 mb-5 bg-white rounded shadow-lg p-1 mb-5 bg-white rounded"
+  style="width: 22rem"
+>
+  <img
+    src="https://static.thelallantop.com/images/post/1717605090170_rohit_pant_chahal_tweet_1200.webp?width=600"
+    class="section-card-img-top card-img-top"
+    alt="..."
+  />
+  <div class="section-card-body card-body">
+    <a href="detail.html"  style="text-decoration: none;">
+    <h5 class="section-card-title card-title" style="color: black;">
+      ''जब तक शाहरुख-सलमान हैं, हमें मास्क वाले सुपरहीरोज़ की ज़रूरत
+      नहीं''-अनुराग कश्यप
+    </h5></a>
+    <hr />
+   
+    <div class="container d-flex align-items-left">
+      <div
+        class="img-container section-img-container"
+        style="flex: 0 0 50%"
+      >
+        <img
+          src="https://www.thelallantop.com/_next/image?url=https%3A%2F%2Fstatic.thelallantop.com%2Fimages%2Fpost%2F1717505939179_444784107_1557854164760085_1961879455646583662_n.webp%3Fwidth%3D200&w=2048&q=75"
+          alt="Image"
+          class="img-fluid"
+        />
+      </div>
+      <div class="content-container mb-2" style="flex: 1 0 60%">
+       <a href="detail.html" style="text-decoration: none;">
+        <p class="text-center mt-2" style="color: black;">
+          'एनिमल' में 'कबीर सिंह' को लाने वाले थे संदीप रेड्डी
+        </p></a>
+      </div>
+    </div>
+    <hr />
+    <div class="container d-flex align-items-left">
+      <div
+        class="section-img-container img-container"
+        style="flex: 0 0 50%"
+      >
+        <img
+          src="https://static.thelallantop.com/images/post/1717595008401_maharashtra_politics.webp?width=600"
+          alt="Image"
+          class="img-fluid"
+        />
+      </div>
+      <div class="content-container mb-2" style="flex: 1 0 60%">
+        <a href="detail.html" style="text-decoration: none;">
+         <p class="text-center mt-2" style="color: black;">
+           'एनिमल' में 'कबीर सिंह' को लाने वाले थे संदीप रेड्डी
+         </p></a>
+       </div>
+    </div>
+    <hr />
+    <div class="container d-flex align-items-left">
+      <div
+        class="section-img-container img-container"
+        style="flex: 0 0 50%"
+      >
+        <img
+          src="https://www.thelallantop.com/_next/image?url=https%3A%2F%2Fstatic.thelallantop.com%2Fimages%2Fpost%2F1717505939179_444784107_1557854164760085_1961879455646583662_n.webp%3Fwidth%3D200&w=2048&q=75"
+          alt="Image"
+          class="img-fluid"
+        />
+      </div>
+      <div class="content-container mb-2" style="flex: 1 0 60%">
+        <a href="detail.html" style="text-decoration: none;">
+         <p class="text-center mt-2" style="color: black;">
+           'एनिमल' में 'कबीर सिंह' को लाने वाले थे संदीप रेड्डी
+         </p></a>
+       </div>
+    </div>
+    <hr />
+    <a href="detail.html" class="btn btn-primary">Explore more</a>
+  </div>
+</div>
+
+<!-- ///////////////////card--3/////////// -->
+<div
+  class="section-card card mx-2 shadow-lg p-1 mb-5 bg-white rounded shadow-lg p-1 mb-5 bg-white rounded"
+  style="width: 22rem"
+>
+  <img
+    src="https://static.thelallantop.com/images/post/1717605915082_nara_lokesh.webp?width=600"
+    class="section-card-img-top card-img-top"
+    alt="..."
+  />
+  <div class="card-body section-card-body">
+    <a href="detail.html"  style="text-decoration: none;">
+    <h5 class="section-card-title  card-title" style="color: black;">
+      ''जब तक शाहरुख-सलमान हैं, हमें मास्क वाले सुपरहीरोज़ की ज़रूरत
+      नहीं''-अनुराग कश्यप
+    </h5></a>
+    <hr />
+   
+    <div class="container d-flex align-items-left">
+      <div
+        class="img-container section-img-container"
+        style="flex: 0 0 50%"
+      >
+        <img
+          src="https://www.thelallantop.com/_next/image?url=https%3A%2F%2Fstatic.thelallantop.com%2Fimages%2Fpost%2F1717601904474_kejriwal-bail.webp%3Fwidth%3D200&w=2048&q=75"
+          alt="Image"
+          class="img-fluid"
+        />
+      </div>
+      <div class="content-container mb-2" style="flex: 1 0 60%">
+        <a href="detail.html" style="text-decoration: none;">
+        <p class="text-center mt-2" style="color:  black;">
+          'एनिमल' में 'कबीर सिंह' को लाने वाले थे संदीप रेड्डी
+        </p></a>
+      </div>
+    </div>
+    <hr />
+    <div class="container d-flex align-items-left">
+      <div
+        class="img-container section-img-container"
+        style="flex: 0 0 50%"
+      >
+        <img
+          src="https://www.thelallantop.com/_next/image?url=https%3A%2F%2Fstatic.thelallantop.com%2Fimages%2Fpost%2F1717505939179_444784107_1557854164760085_1961879455646583662_n.webp%3Fwidth%3D200&w=2048&q=75"
+          alt="Image"
+          class="img-fluid"
+        />
+      </div>
+      <div class="content-container mb-2" style="flex: 1 0 60%">
+        <a href="detail.html" style="text-decoration: none;">
+        <p class="text-center mt-2" style="color:  black;">
+          'एनिमल' में 'कबीर सिंह' को लाने वाले थे संदीप रेड्डी
+        </p></a>
+      </div>
+    </div>
+    <hr />
+    <div class="container d-flex align-items-left">
+      <div
+        class="img-container section-img-container"
+        style="flex: 0 0 50%"
+      >
+        <img
+          src="https://www.thelallantop.com/_next/image?url=https%3A%2F%2Fstatic.thelallantop.com%2Fimages%2Fpost%2F1717505939179_444784107_1557854164760085_1961879455646583662_n.webp%3Fwidth%3D200&w=2048&q=75"
+          alt="Image"
+          class="img-fluid"
+        />
+      </div>
+      <div class="content-container mb-2" style="flex: 1 0 60%">
+        <a href="detail.html" style="text-decoration: none;">
+        <p class="text-center mt-2" style="color:  black;">
+          'एनिमल' में 'कबीर सिंह' को लाने वाले थे संदीप रेड्डी
+        </p></a>
+      </div>
+    </div>
+    <hr />
+    <a href="detail.html" class="btn btn-primary">Explore More</a>
+  </div>
+</div>
+</div>
+</div>
+     <!-- news section card end -->
+   {% endblock content %}
